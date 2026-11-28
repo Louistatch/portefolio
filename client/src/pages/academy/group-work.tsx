@@ -296,7 +296,7 @@ function CarteEcheance({ t }: { t: Travail }) {
         <p className="text-sm text-white/80 mt-1">
           {t.rendu
             ? `Rendu déposé le ${jour(t.rendu.le)}`
-            : "Travail non activé pour votre promotion — la totalité des points vous est accordée."}
+            : "Travail de groupe non activé pour le moment — la totalité des points vous est accordée, sans rendu à déposer."}
         </p>
       </div>
     );

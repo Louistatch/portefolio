@@ -41,7 +41,7 @@ import {
   GROUP_WORKS, GROUP_WORK_WINDOW_WEEKS, GROUP_TARGET_SIZE, GROUP_MAX_MEMBERS,
   GROUP_WORK_ELIGIBILITY_WEEKS, GROUP_FORMATION_LEAD_WEEKS,
   PEER_REVIEW_CRITERIA, PEER_REVIEW_MAX_PER_CRITERION, PEER_REVIEW_MAX_TOTAL, INSTRUCTOR_RUBRIC,
-  SUBMISSION_INSTRUCTIONS, groupNameFor, cohortOf,
+  SUBMISSION_INSTRUCTIONS, groupNameFor, cohortOf, TRAVAUX_DE_GROUPE_DISPENSES,
 } from "../shared/groupwork.js";
 
 // ── Supabase client ──
@@ -1849,6 +1849,43 @@ async function generateGroupWorkSchedule(sid: number, admittedAt: Date, dejaDans
  * C'est aussi ici que le groupe se constitue : à l'ouverture du premier GW (semaine 4),
  * pas à l'admission. Un étudiant qui abandonne en semaine 2 n'encombre pas les équipes.
  */
+/**
+ * Clôt d'office les travaux de groupe d'un étudiant, à la note maximale, tant que
+ * TRAVAUX_DE_GROUPE_DISPENSES le décide (voir shared/groupwork.ts).
+ *
+ * Même trace qu'une correction, pour que rien en aval ne distingue une dispense d'un
+ * travail noté : la ligne de calendrier passe à « completed » avec sa note, et une note
+ * « group_work » entre au relevé — sauf si elle y est déjà (correction antérieure ou
+ * dispense manuelle d'août) : on ne double jamais un relevé. Les lignes sont modifiées EN
+ * PLACE pour que l'appelant enchaîne sur l'état à jour sans relire la base.
+ */
+async function dispenserTravauxDeGroupe(sid: number, lignes: any[], gws: any[]): Promise<void> {
+  const ouvertes = lignes.filter(l => l.status !== "completed");
+  if (!ouvertes.length) return;
+
+  const { data: dejaNotes } = await supabase.from("grades")
+    .select("title").eq("student_id", sid).eq("type", "group_work");
+  const titresNotes = (dejaNotes || []).map((g: any) => String(g.title || ""));
+  const maintenant = new Date().toISOString();
+
+  for (const l of ouvertes) {
+    const gw = gws.find(g => g.id === l.group_work_id);
+    if (!gw) continue;
+    const max = Number(gw.max_score) || 100;
+    const etiquette = /^GW\d/i.test(gw.title) ? gw.title : `GW${gw.gw_index} — ${gw.title}`;
+
+    if (!titresNotes.some(t => t.startsWith(`GW${gw.gw_index} `))) {
+      await supabase.from("grades").insert({
+        student_id: sid, course_id: null, lesson_id: null, title: etiquette,
+        score: max, max_score: max, type: "group_work", feedback: null, program_id: "meal",
+      }).then(() => {}, () => {});
+    }
+    const { error } = await supabase.from("group_work_progress")
+      .update({ status: "completed", score: max, completed_at: maintenant }).eq("id", l.id);
+    if (!error) Object.assign(l, { status: "completed", score: max, completed_at: maintenant });
+  }
+}
+
 async function refreshGroupWorkStates(sid: number): Promise<{ lignes: any[]; groupes: Record<number, any>; rendus: any[] }> {
   const { data: lignes, error } = await supabase.from("group_work_progress")
     .select("id, group_work_id, week_index, unlock_at, due_at, status, score, completed_at")
@@ -1857,6 +1894,10 @@ async function refreshGroupWorkStates(sid: number): Promise<{ lignes: any[]; gro
 
   const gws = await getGroupWorks();
   const now = Date.now();
+
+  // AVANT le tirage des équipes : une ligne close ici n'en reçoit pas (voir la boucle
+  // suivante), donc aucun e-mail d'ouverture ne part pour un travail dispensé.
+  if (TRAVAUX_DE_GROUPE_DISPENSES) await dispenserTravauxDeGroupe(sid, lignes as any[], gws);
 
   // Un groupe par travail : chacun se constitue une semaine avant l'ouverture du sien.
   const groupes: Record<number, any> = {};

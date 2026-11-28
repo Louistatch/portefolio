@@ -19,6 +19,23 @@
 // `academy_group_works` est semée depuis ces valeurs au premier appel de l'API ; une fois
 // semée, elle prime (l'énoncé reste modifiable depuis l'administration sans redéploiement).
 
+/**
+ * Travaux de groupe DISPENSÉS — décision de la direction pédagogique, novembre 2026.
+ *
+ * Les trois GW ne sont pas encore de vrais travaux de groupe : les étudiants ne les rendent
+ * pas, et la totalité des points leur est accordée. Tant que cette constante vaut `true`,
+ * toute ligne de calendrier de travail de groupe est close d'office à la note maximale,
+ * avec sa note au relevé (voir dispenserTravauxDeGroupe dans api/index.ts) — exactement ce
+ * qui avait été fait à la main pour la promotion d'août. Aucune équipe n'est tirée au sort
+ * pour un travail clos : personne ne reçoit d'e-mail d'ouverture pour un travail qui n'aura
+ * pas lieu, et le certificat final ne reste plus bloqué par un dépôt que personne n'attend.
+ *
+ * Le jour où de vrais GW seront proposés : passer à `false`. Les points déjà accordés
+ * restent acquis ; seuls les étudiants dont les lignes ne sont pas encore closes auront à
+ * rendre leurs travaux.
+ */
+export const TRAVAUX_DE_GROUPE_DISPENSES = true;
+
 /** Semaines d'ouverture des trois GW, comptées depuis l'admission. Un par mois. */
 export const GROUP_WORK_WEEKS = [4, 8, 12] as const;
 
