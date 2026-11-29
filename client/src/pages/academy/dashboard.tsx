@@ -9,6 +9,7 @@ import {
   Sparkles, TrendingUp, Calendar, AlertCircle, Video, Radio, Users, ExternalLink, Send,
   Flame, Medal, Crown } from "lucide-react";
 import { getStudent, studentFetch, isStudentLoggedIn, getStudentToken } from "@/lib/student";
+import { consequenceReadmission } from "@/lib/admission";
 import { groupByProgram } from "@shared/programs";
 import { motion } from "framer-motion";
 import { MountStagger, MountItem, BarreRemplissage } from "@/components/motion";
@@ -180,7 +181,7 @@ export default function AcademyDashboard() {
               <p className="text-[13px] text-muted-foreground mt-1">
                 {testStatus?.passed
                   ? <>Admis · {creds.length} credential{creds.length > 1 ? "s" : ""} au relevé</>
-                  : "En attente d'admission"}
+                  : testStatus?.admissionExpiree ? "Période d'admission terminée" : "En attente d'admission"}
               </p>
             </div>
           </div>
@@ -219,8 +220,8 @@ export default function AcademyDashboard() {
               <span className="text-xs flex items-center gap-1 mt-0.5">Continuer <ChevronRight className="w-3 h-3" /></span>
             </button>
           ) : !testStatus?.passed ? (
-            <Button onClick={() => navigate("/elearning")} className="gap-2">
-              <Target className="w-4 h-4" /> Passer le test d'admission
+            <Button onClick={() => navigate("/elearning?test=meal")} className="gap-2">
+              <Target className="w-4 h-4" /> {testStatus?.admissionExpiree ? "Repasser le test d'admission" : "Passer le test d'admission"}
             </Button>
           ) : null}
         </div>
@@ -268,11 +269,21 @@ export default function AcademyDashboard() {
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-xl bg-primary/15 flex items-center justify-center"><Target className="w-5 h-5 text-primary" /></div>
             <div>
-              <p className="font-semibold text-sm">{testStatus.hasTaken ? `Dernier score : ${testStatus.score}/30` : "Passez le test d'admission"}</p>
-              <p className="text-xs text-muted-foreground">{testStatus.canRetry ? "Réussissez (21/30) pour débloquer vos cours." : "Patientez avant de réessayer."}</p>
+              {/* Admission expirée : dire la date et ce que coûte la reprise, au lieu d'un
+                  « Dernier score » qui laissait croire à un test simplement raté. */}
+              <p className="font-semibold text-sm">
+                {testStatus.admissionExpiree
+                  ? `Votre période d'admission a pris fin le ${new Date(testStatus.admissionExpires).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}`
+                  : testStatus.hasTaken ? `Dernier score : ${testStatus.score}/30` : "Passez le test d'admission"}
+              </p>
+              <p className="text-xs text-muted-foreground max-w-xl">
+                {!testStatus.canRetry ? "Patientez avant de réessayer."
+                  : testStatus.admissionExpiree ? `Repassez le test (21/30) pour reprendre. ${consequenceReadmission("meal")}`
+                  : "Réussissez (21/30) pour débloquer vos cours."}
+              </p>
             </div>
           </div>
-          {testStatus.canRetry && <Button onClick={() => navigate("/elearning")} className="gap-2">{testStatus.hasTaken ? "Repasser" : "Commencer"} <ChevronRight className="w-4 h-4" /></Button>}
+          {testStatus.canRetry && <Button onClick={() => navigate("/elearning?test=meal")} className="gap-2">{testStatus.hasTaken ? "Repasser" : "Commencer"} <ChevronRight className="w-4 h-4" /></Button>}
         </div>
       )}
 

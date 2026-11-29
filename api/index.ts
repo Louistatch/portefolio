@@ -2577,6 +2577,7 @@ app.get("/api/academy/programs/:id/test-status", requireStudent, async (req, res
   res.json({
     programId: r.parcours!.id,
     passed: !!a?.admitted_at && !expiree,
+    admissionExpiree: !!a?.admitted_at && expiree,
     score: a?.entry_score ?? null,
     attempts: a?.test_attempts ?? 0,
     admittedAt: a?.admitted_at ?? null,
@@ -2892,10 +2893,17 @@ app.get("/api/academy/test-status", requireStudent, async (req, res) => {
     await supabase.from("students").update({ test_started_at: null }).eq("id", sid).then(() => {}, () => {});
   }
 
+  // « Admis » veut dire admis AUJOURD'HUI. Le simple fait d'avoir été admis un jour laissait
+  // `passed` à vrai après l'expiration : /elearning renvoyait alors l'étudiant vers son
+  // tableau de bord à chaque tentative de test, pendant que ses leçons lui disaient de
+  // repasser ce même test — une boucle sans issue. La route par parcours fait déjà ce calcul.
+  const admissionExpiree = !!data?.admission_expires && new Date(data.admission_expires) < new Date();
+
   res.json({
     hasTaken: !!test,
     score: data?.entry_score ?? 0,
-    passed: !!data?.admitted_at,
+    passed: !!data?.admitted_at && !admissionExpiree,
+    admissionExpiree,
     status: data?.status ?? "pending_test",
     admittedAt: data?.admitted_at ?? null,
     admissionExpires: data?.admission_expires ?? null,
@@ -4127,7 +4135,7 @@ async function accesLeconQuiz(sid: number, lessonId: number): Promise<
     .select("admitted_at, admission_expires").eq("id", sid).single();
   if (!stud?.admitted_at) return { ok: false, statut: 403, body: { message: "Vous devez réussir le test d'admission pour accéder aux cours." } };
   if (stud.admission_expires && new Date(stud.admission_expires) < new Date())
-    return { ok: false, statut: 403, body: { message: "Votre période d'admission (3 mois) a expiré. Repassez le test d'admission." } };
+    return { ok: false, statut: 403, body: { message: "Votre période d'admission (3 mois) a expiré. Repassez le test d'admission.", admissionExpiree: "meal" } };
 
   const { data: coursVise } = await supabase.from("sms_courses").select("code").eq("id", lesson.course_id).maybeSingle();
   const progDuCours = coursVise?.code ? programOf(coursVise.code)?.id : null;
@@ -4136,7 +4144,7 @@ async function accesLeconQuiz(sid: number, lessonId: number): Promise<
     if (!admission)
       return { ok: false, statut: 403, body: { message: "Vous devez réussir le test d'admission de ce parcours pour accéder à ses cours." } };
     if (admission.expires && new Date(admission.expires) < new Date())
-      return { ok: false, statut: 403, body: { message: "Votre période d'admission (3 mois) à ce parcours a expiré. Repassez le test d'admission." } };
+      return { ok: false, statut: 403, body: { message: "Votre période d'admission (3 mois) à ce parcours a expiré. Repassez le test d'admission.", admissionExpiree: progDuCours } };
   }
 
   await regenererPlannings(sid);
@@ -4784,7 +4792,7 @@ app.post("/api/academy/complete-lesson", requireStudent, async (req, res) => {
   const { data: stud } = await supabase.from("students").select("admitted_at, admission_expires, email_verified").eq("id", sid).single();
   if (!stud?.admitted_at) return res.status(403).json({ message: "Vous devez réussir le test d'admission pour accéder aux cours." });
   if (stud.admission_expires && new Date(stud.admission_expires) < new Date())
-    return res.status(403).json({ message: "Votre période d'admission (3 mois) a expiré. Repassez le test d'admission." });
+    return res.status(403).json({ message: "Votre période d'admission (3 mois) a expiré. Repassez le test d'admission.", admissionExpiree: "meal" });
 
   // Le cours doit relever d'un parcours auquel l'étudiant est admis.
   //
@@ -4803,7 +4811,7 @@ app.post("/api/academy/complete-lesson", requireStudent, async (req, res) => {
     if (!admission)
       return res.status(403).json({ message: "Vous devez réussir le test d'admission de ce parcours pour accéder à ses cours." });
     if (admission.expires && new Date(admission.expires) < new Date())
-      return res.status(403).json({ message: "Votre période d'admission (3 mois) à ce parcours a expiré. Repassez le test d'admission." });
+      return res.status(403).json({ message: "Votre période d'admission (3 mois) à ce parcours a expiré. Repassez le test d'admission.", admissionExpiree: progDuCours });
   }
 
   // Vérifier l'inscription

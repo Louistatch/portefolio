@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { studentFetch, isStudentLoggedIn } from "@/lib/student";
 import { ouvrirLivret } from "@/lib/livret";
+import { adresseTestAdmission, consequenceReadmission } from "@/lib/admission";
 import { programOf } from "@shared/programs";
 // Ce module ne pèse que quelques kilo-octets et ne tire aucune dépendance : il ne
 // contient que la logique de chargement. Les 11 Mo de Pyodide arrivent d'un CDN,
@@ -241,6 +242,7 @@ export default function AcademyClassroom() {
   // pas proposer les autres leçons de la semaine.
   const [weekPlan, setWeekPlan] = useState<any[]>([]);
   const [completeError, setCompleteError] = useState<string | null>(null);
+  const [parcoursExpire, setParcoursExpire] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<string | null>(null);
   const [lessonScore, setLessonScore] = useState<{ score: number; max: number } | null>(null);
 
@@ -357,6 +359,7 @@ export default function AcademyClassroom() {
       // enregistré, et la barre de progression recevait un pourcentage indéfini.
       if (!res.ok) {
         setCompleteError(data?.message || "Impossible d'enregistrer cette leçon.");
+        if (typeof data?.admissionExpiree === "string") setParcoursExpire(data.admissionExpiree);
         if (data?.locked || data?.missed) {
           setSchedule(prev => ({
             ...prev,
@@ -802,7 +805,17 @@ export default function AcademyClassroom() {
         {completeError && (
           <div className="bg-destructive/5 border border-destructive/30 rounded-2xl p-4 mb-4 flex items-start gap-3">
             <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
-            <p className="text-sm text-destructive">{completeError}</p>
+            <div>
+              <p className="text-sm text-destructive">{completeError}</p>
+              {parcoursExpire && (
+                <>
+                  <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{consequenceReadmission(parcoursExpire)}</p>
+                  <Button size="sm" className="mt-3 gap-1.5" onClick={() => navigate(adresseTestAdmission(parcoursExpire))}>
+                    Repasser le test d'admission <ChevronRight className="w-3.5 h-3.5" />
+                  </Button>
+                </>
+              )}
+            </div>
           </div>
         )}
 

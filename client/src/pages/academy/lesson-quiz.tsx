@@ -4,6 +4,7 @@ import { Loader2, ArrowRight, ArrowLeft, Check, Clock, Lightbulb, CheckCircle2, 
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/seo";
 import { isStudentLoggedIn, studentFetch } from "@/lib/student";
+import { adresseTestAdmission, consequenceReadmission } from "@/lib/admission";
 import { programOf } from "@shared/programs";
 import { dureeQuizSecondes } from "@shared/chronometrage";
 import { useChronoEpreuve, type FenetreChrono } from "@/lib/chrono-epreuve";
@@ -98,6 +99,8 @@ export default function LessonQuiz() {
 
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState<string | null>(null);
+  // Parcours dont l'admission a expiré, quand c'est la raison du refus (voir lib/admission).
+  const [parcoursExpire, setParcoursExpire] = useState<string | null>(null);
   const [statut, setStatut] = useState<any>(null);
   const [exercices, setExercices] = useState<Exercice[]>([]);
   const [accent, setAccent] = useState("#0d9488");
@@ -120,7 +123,11 @@ export default function LessonQuiz() {
           fetch(`/api/academy/courses/${courseId}`),
         ]);
         const dStatut = await rStatut.json();
-        if (!rStatut.ok) { setErreur(dStatut?.message || "Ce quiz n'est pas accessible."); return; }
+        if (!rStatut.ok) {
+          setErreur(dStatut?.message || "Ce quiz n'est pas accessible.");
+          if (typeof dStatut?.admissionExpiree === "string") setParcoursExpire(dStatut.admissionExpiree);
+          return;
+        }
         if (!dStatut.hasQuiz) { setErreur("Cette leçon ne contient aucun exercice noté."); return; }
         setStatut(dStatut);
         if (dStatut.status === "in_progress") {
@@ -185,7 +192,18 @@ export default function LessonQuiz() {
     return (
       <EcranAdministratif accent="#7f1d1d" label="Quiz indisponible">
         <p className="mt-4 leading-7 text-muted-foreground">{erreur}</p>
-        <Button variant="outline" className="mt-6 gap-2 min-h-11 rounded-none"
+        {/* Une admission expirée n'a qu'une issue, le test : sans ce bouton, l'écran n'offrait
+            que « Retour à la leçon », qui ramenait devant le même refus. */}
+        {parcoursExpire && (
+          <>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">{consequenceReadmission(parcoursExpire)}</p>
+            <Button className="mt-6 gap-2 min-h-11 rounded-none"
+              onClick={() => navigate(adresseTestAdmission(parcoursExpire))}>
+              Repasser le test d'admission <ArrowRight className="w-4 h-4" />
+            </Button>
+          </>
+        )}
+        <Button variant="outline" className={`${parcoursExpire ? "mt-3 sm:ml-3" : "mt-6"} gap-2 min-h-11 rounded-none`}
           onClick={() => navigate(`/academy/classroom/${courseId}`)}>
           <ArrowLeft className="w-4 h-4" /> Retour à la leçon
         </Button>

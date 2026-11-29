@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { SocialShare } from "@/components/social-share";
 import { isStudentLoggedIn, getStudent, studentFetch, downloadStudentFile } from "@/lib/student";
+import { consequenceReadmission } from "@/lib/admission";
 import {
   Section, CarteBenefice, CarteModule, CarteValeur, CarteSession, Etape, Chiffre,
   AvisAdmissionContinue, VERT_FONCE, VERT_FONCE_2, VERT_CLAIR,
@@ -163,6 +164,21 @@ export default function ELearning() {
     }
   }
   useEffect(() => { rafraichirStatuts(); }, []);
+
+  // ?test=<parcours> : arrivée depuis un écran qui renvoie vers le test (admission expirée,
+  // voir lib/admission). L'épreuve s'ouvre directement, une seule fois, dès que le statut du
+  // parcours visé est connu — sans quoi l'étudiant atterrissait sur la vitrine et devait
+  // deviner où cliquer.
+  const dejaOuvertParLien = useRef(false);
+  useEffect(() => {
+    if (dejaOuvertParLien.current || !isStudentLoggedIn()) return;
+    const vise = new URLSearchParams(window.location.search).get("test");
+    if (!vise || (vise !== "meal" && !(vise in BANQUES_PARCOURS))) return;
+    const statut = vise === "meal" ? testStatus : statutsParcours[vise];
+    if (!statut) return;
+    dejaOuvertParLien.current = true;
+    demarrerTest(vise);
+  }, [testStatus, statutsParcours]);
 
   // Contenu de la page : modules, chiffres et calendrier viennent tous du serveur, pour que
   // la vitrine ne puisse pas se désynchroniser du catalogue réel.
@@ -1155,6 +1171,12 @@ export default function ELearning() {
             <p className="text-xs text-muted-foreground mt-0.5">bonnes réponses requises</p>
           </div>
         </div>
+
+        {statutCourant?.admissionExpiree && (
+          <p className="mt-8 text-sm text-left rounded-2xl border border-amber-300 bg-amber-50 dark:border-amber-900/40 dark:bg-amber-900/15 p-4 leading-relaxed">
+            Votre période d'admission a pris fin. {consequenceReadmission(parcoursTest)}
+          </p>
+        )}
 
         <p className="mt-8 text-sm text-muted-foreground leading-relaxed">
           Aucune pénalité en cas d'erreur : mieux vaut répondre au jugé que laisser une
