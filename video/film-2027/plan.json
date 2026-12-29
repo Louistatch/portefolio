@@ -1,0 +1,805 @@
+{
+"fin": 87.2,
+"voix": [
+[
+2,
+12.4
+],
+[
+3,
+33.9
+],
+[
+4,
+53.9
+],
+[
+5,
+72.0
+]
+],
+"kobo": [
+"app-envoi-selection",
+"app-envoi-en-cours"
+],
+"touches": [
+1.5
+],
+"doigts": [
+[
+740,
+1933
+]
+],
+"defile": [
+[
+0.8,
+0.9,
+980
+],
+[
+2.3,
+0.9,
+980
+],
+[
+3.9,
+1.1,
+1050
+]
+],
+"titres": [
+{
+"id": "ouverture",
+"de": 1.7,
+"a": 6.3,
+"genre": "titre",
+"fs": 0.35
+},
+{
+"id": "certifies",
+"de": 28.3,
+"a": 31.3,
+"genre": "titre",
+"fs": 0.6
+},
+{
+"id": "journey",
+"de": 48.7,
+"a": 53.3,
+"genre": "titre",
+"fs": 0.5
+},
+{
+"id": "s1",
+"de": 12.4,
+"a": 17.4,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "À celles et ceux qui ont franchi toutes les étapes et obtenu leur certification en 2026 :"
+},
+{
+"id": "s2",
+"de": 17.75,
+"a": 19.1,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "félicitations."
+},
+{
+"id": "s3",
+"de": 19.12,
+"a": 24.2,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Votre engagement, votre persévérance et le travail accompli méritent d’être reconnus."
+},
+{
+"id": "s4",
+"de": 24.24,
+"a": 27.7,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Cette réussite est une étape importante de votre parcours."
+},
+{
+"id": "s5",
+"de": 33.9,
+"a": 36.5,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Et à celles et ceux dont le parcours se poursuit :"
+},
+{
+"id": "s6",
+"de": 36.6,
+"a": 38.65,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "votre histoire ne s’arrête pas ici."
+},
+{
+"id": "s7",
+"de": 38.75,
+"a": 42.4,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Chaque étape compte, chaque compétence acquise vous fait avancer."
+},
+{
+"id": "s8",
+"de": 42.5,
+"a": 43.4,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Continuez."
+},
+{
+"id": "s9",
+"de": 43.48,
+"a": 48.3,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Votre objectif reste à portée de travail, de discipline et de persévérance."
+},
+{
+"id": "s10",
+"de": 53.9,
+"a": 56.04,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Une nouvelle année s’ouvre devant nous."
+},
+{
+"id": "s11",
+"de": 56.08,
+"a": 59.86,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "2027 sera une nouvelle occasion d’apprendre, d’oser,"
+},
+{
+"id": "s12",
+"de": 59.88,
+"a": 64.6,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "de développer nos compétences et de transformer nos ambitions en réalisations."
+},
+{
+"id": "s13",
+"de": 72,
+"a": 74.75,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Bonne et heureuse année 2027 !"
+},
+{
+"id": "s14",
+"de": 75.0,
+"a": 76.5,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Continuons à apprendre."
+},
+{
+"id": "s15",
+"de": 76.54,
+"a": 78.25,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Continuons à grandir."
+},
+{
+"id": "s16",
+"de": 78.3,
+"a": 81.3,
+"fe": 0.12,
+"fs": 0.12,
+"texte": "Continuons à construire ensemble."
+},
+{
+"id": "fin",
+"de": 82.2,
+"a": 88,
+"fe": 1.1,
+"fs": 0.1,
+"voile": 0.93
+}
+],
+"plans": [
+{
+"plan": "lecon",
+"de": 0,
+"a": 6.4,
+"balayage": [
+-3.5,
+3.2
+],
+"graine": 1,
+"jour": [
+0.62,
+0.86,
+1.25
+],
+"soleil": [
+3.3,
+1.95,
+0.95
+],
+"expo": 1.2
+},
+{
+"plan": "kobo",
+"de": 6.4,
+"a": 9.6,
+"graine": 2,
+"ecran": "kobo",
+"lum": 0.5,
+"jour": [
+0.62,
+0.86,
+1.25
+],
+"soleil": [
+3.3,
+1.95,
+0.95
+],
+"expo": 1.2
+},
+{
+"plan": "enonce",
+"de": 9.6,
+"a": 12.8,
+"graine": 3,
+"jour": [
+0.85,
+1.05,
+1.4
+],
+"soleil": [
+3.3,
+1.95,
+0.95
+],
+"expo": 1.3
+},
+{
+"plan": "titre",
+"de": 12.8,
+"a": 16,
+"graine": 4,
+"jour": [
+1.35,
+1.5,
+1.72
+],
+"soleil": [
+3.6,
+2.75,
+1.8
+],
+"expo": 1.45
+},
+{
+"plan": "sceau",
+"de": 16,
+"a": 17.6,
+"graine": 5,
+"feuilles": 0.7,
+"jour": [
+1.35,
+1.5,
+1.72
+],
+"soleil": [
+3.6,
+2.75,
+1.8
+],
+"expo": 1.5
+},
+{
+"plan": "nom_1",
+"de": 17.6,
+"a": 18.4,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_2",
+"de": 18.4,
+"a": 19.2,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_3",
+"de": 19.2,
+"a": 20.0,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_4",
+"de": 20.0,
+"a": 20.8,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_5",
+"de": 20.8,
+"a": 21.6,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_6",
+"de": 21.6,
+"a": 22.4,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_7",
+"de": 22.4,
+"a": 23.2,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_8",
+"de": 23.2,
+"a": 24.0,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_9",
+"de": 24.0,
+"a": 24.8,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_10",
+"de": 24.8,
+"a": 25.6,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_11",
+"de": 25.6,
+"a": 26.4,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_12",
+"de": 26.4,
+"a": 27.2,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "nom_13",
+"de": 27.2,
+"a": 28.0,
+"graine": 6,
+"feuilles": 0.55,
+"doux": 0,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.65
+},
+{
+"plan": "promotion",
+"de": 28,
+"a": 33.6,
+"graine": 7,
+"jour": [
+1.55,
+1.62,
+1.72
+],
+"soleil": [
+3.7,
+3.05,
+2.2
+],
+"expo": 1.75
+},
+{
+"plan": "etapes",
+"de": 33.6,
+"a": 38.4,
+"graine": 8,
+"jour": [
+1.3,
+1.5,
+1.75
+],
+"soleil": [
+3.1,
+2.45,
+1.7
+],
+"expo": 1.5
+},
+{
+"plan": "page_1",
+"de": 38.4,
+"a": 39.2,
+"graine": 9,
+"feuilles": 0.6,
+"doux": 0,
+"jour": [
+1.3,
+1.5,
+1.75
+],
+"soleil": [
+3.1,
+2.45,
+1.7
+],
+"expo": 1.5
+},
+{
+"plan": "page_2",
+"de": 39.2,
+"a": 40.0,
+"graine": 9,
+"feuilles": 0.6,
+"doux": 0,
+"jour": [
+1.3,
+1.5,
+1.75
+],
+"soleil": [
+3.1,
+2.45,
+1.7
+],
+"expo": 1.5
+},
+{
+"plan": "page_3",
+"de": 40.0,
+"a": 40.8,
+"graine": 9,
+"feuilles": 0.6,
+"doux": 0,
+"jour": [
+1.3,
+1.5,
+1.75
+],
+"soleil": [
+3.1,
+2.45,
+1.7
+],
+"expo": 1.5
+},
+{
+"plan": "page_4",
+"de": 40.8,
+"a": 41.6,
+"graine": 9,
+"feuilles": 0.6,
+"doux": 0,
+"jour": [
+1.3,
+1.5,
+1.75
+],
+"soleil": [
+3.1,
+2.45,
+1.7
+],
+"expo": 1.5
+},
+{
+"plan": "page_5",
+"de": 41.6,
+"a": 42.4,
+"graine": 9,
+"feuilles": 0.6,
+"doux": 0,
+"jour": [
+1.3,
+1.5,
+1.75
+],
+"soleil": [
+3.1,
+2.45,
+1.7
+],
+"expo": 1.5
+},
+{
+"plan": "page_6",
+"de": 42.4,
+"a": 43.2,
+"graine": 9,
+"feuilles": 0.6,
+"doux": 0,
+"jour": [
+1.3,
+1.5,
+1.75
+],
+"soleil": [
+3.1,
+2.45,
+1.7
+],
+"expo": 1.5
+},
+{
+"plan": "cartes",
+"de": 43.2,
+"a": 48,
+"graine": 10,
+"jour": [
+1.3,
+1.5,
+1.75
+],
+"soleil": [
+3.1,
+2.45,
+1.7
+],
+"expo": 1.5
+},
+{
+"plan": "respiration",
+"de": 48,
+"a": 54.8,
+"graine": 11,
+"fixe": -0.5,
+"jour": [
+1.3,
+1.5,
+1.75
+],
+"soleil": [
+3.1,
+2.45,
+1.7
+],
+"expo": 1.35
+},
+{
+"plan": "nouvelle",
+"de": 52.8,
+"a": 58.4,
+"graine": 11,
+"jour": [
+1.65,
+1.68,
+1.72
+],
+"soleil": [
+4.2,
+3.45,
+2.45
+],
+"expo": 1.75
+},
+{
+"plan": "catalogue",
+"de": 58.4,
+"a": 64.8,
+"graine": 12,
+"ecran": "web",
+"lum": 0.72,
+"jour": [
+1.65,
+1.68,
+1.72
+],
+"soleil": [
+4.2,
+3.45,
+2.45
+],
+"expo": 1.8
+},
+{
+"plan": "ensemble",
+"de": 64.8,
+"a": 70.4,
+"graine": 13,
+"jour": [
+1.65,
+1.68,
+1.72
+],
+"soleil": [
+4.2,
+3.45,
+2.45
+],
+"expo": 1.85
+},
+{
+"plan": "voeux",
+"de": 70.4,
+"a": 87.2,
+"graine": 14,
+"feuilles": 0.5,
+"jour": [
+1.65,
+1.68,
+1.72
+],
+"soleil": [
+4.2,
+3.45,
+2.45
+],
+"expo": 1.85
+}
+]
+}
