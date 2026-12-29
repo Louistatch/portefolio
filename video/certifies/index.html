@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="UTF-8">
+<style>
+/*POLICES*/
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07211c}
+body{font-family:'Jakarta',sans-serif;color:#eef7f4}
+.halo{position:absolute;border-radius:50%}
+#haloA{width:1300px;height:1300px;left:-420px;top:-380px;background:radial-gradient(closest-side,rgba(13,148,136,.34),transparent 72%)}
+#haloB{width:1200px;height:1200px;right:-460px;bottom:-360px;background:radial-gradient(closest-side,rgba(20,184,166,.24),transparent 72%)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 90px;visibility:hidden}
+h1,h2{font-family:'Lora',serif;font-weight:600;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+h1{font-size:118px} h2{font-size:92px}
+.p{font-size:42px;line-height:1.45;color:#b9ded6;margin-top:44px}
+#tete{position:absolute;top:150px;left:90px;right:90px;visibility:hidden}
+#tete h2{font-size:84px}
+/* La feuille : posée à la taille pleine, réduite par transformation pour la réunion finale. */
+.feuille{position:absolute;left:90px;top:420px;width:900px;height:1080px;background:#fbfaf5;color:#0f2a24;border-radius:10px;
+  box-shadow:0 30px 70px rgba(0,0,0,.42);visibility:hidden}
+.cadre{position:absolute;inset:30px;border:3px solid #0f766e;border-radius:4px}
+.cadre:after{content:"";position:absolute;inset:9px;border:1px solid #0f766e66}
+.corps{position:absolute;inset:0;padding:120px 80px 0;text-align:center}
+.t{font-family:'Lora',serif;font-weight:600;font-size:64px;color:#0f766e;letter-spacing:-.01em}
+.c{font-size:33px;color:#4b635d;margin-top:14px}
+.qui{position:absolute;left:70px;right:70px;top:372px;height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.prenoms{font-family:'Lora',serif;font-weight:400;font-size:60px;white-space:nowrap;line-height:1.25}
+.nom{font-family:'Lora',serif;font-weight:600;font-size:112px;white-space:nowrap;line-height:1.15;letter-spacing:-.015em}
+.d{position:absolute;left:0;right:0;top:668px;font-size:36px;color:#34504a}
+.sceau{position:absolute;left:350px;top:770px;width:200px;height:200px}
+#appel .site{font-weight:700;font-size:58px;color:#5eead4;margin-top:70px}
+#appel .par{font-size:34px;color:#b9ded6;margin-top:22px}
+</style></head><body>
+<div class="halo" id="haloA"></div><div class="halo" id="haloB"></div>
+<div class="scene" id="intro"><h1 id="i1">De nouveaux certificats viennent d’être délivrés.</h1>
+<p class="p" id="i2">KoboCollect, QGIS, pipeline de reporting&nbsp;: le cursus MEAL, terminé et validé.</p></div>
+<div id="tete"><h2>Toutes nos félicitations</h2></div>
+<div id="pile"></div>
+<div class="scene" id="appel"><h2>Le prochain certificat peut porter votre nom.</h2>
+<div class="site">louisfarm.com/elearning</div><div class="par">LouisFarm Learning, cursus MEAL</div></div>
+<script>/*GSAP*/</script>
+<script>
+const P=/*DONNEES*/;
+const DEBUT=3.6, PAS=2.8, REUNION=DEBUT+P.length*PAS+.2, APPEL=REUNION+5.2, FIN=APPEL+4;
+window.DUREE=FIN; window.REPERES={debut:DEBUT,pas:PAS,n:P.length,reunion:REUNION,appel:APPEL,fin:FIN};
+const dents=[...Array(48)].map((_,i)=>{const r=i%2?90:98,a=i*Math.PI/24;return (100+r*Math.cos(a)).toFixed(1)+','+(100+r*Math.sin(a)).toFixed(1)}).join(' ');
+const pile=document.getElementById('pile');
+P.forEach(p=>{const f=document.createElement('div');f.className='feuille';
+ f.innerHTML=`<div class="cadre"></div><div class="corps"><div class="t">Certificat de Réussite</div><div class="c">Super-Expert MEAL</div></div>
+ <div class="qui"><div class="prenoms"></div><div class="nom"></div></div><div class="corps" style="padding:0"><div class="d"></div></div>
+ <svg class="sceau" viewBox="0 0 200 200"><polygon points="${dents}" fill="#0f766e"/><circle cx="100" cy="100" r="74" fill="none" stroke="#fbfaf5" stroke-width="2.5"/><path d="M66 102l24 24 46-50" fill="none" stroke="#fbfaf5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ f.querySelector('.prenoms').textContent=p.prenoms.replace(/'/g,'’');f.querySelector('.nom').textContent=p.nom;f.querySelector('.d').textContent='Délivré le '+p.date.replace(/^1 /,'1er ');
+ pile.appendChild(f)});
+// Les noms longs rétrécissent jusqu'à tenir : jamais de coupure ni de débordement.
+function ajuster(){document.querySelectorAll('.prenoms,.nom').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>750&&s>30||e.getBoundingClientRect().width>750&&s>30){s-=1;e.style.fontSize=s+'px'}})}
+window.preparer=async()=>{await document.fonts.ready;await Promise.all(['600 60px Lora','400 60px Lora','700 60px Jakarta','400 60px Jakarta'].map(f=>document.fonts.load(f)));ajuster();
+ const tl=gsap.timeline({paused:true}),E='power3.out';
+ tl.fromTo('#haloA',{x:-40,y:-30},{x:120,y:120,duration:FIN,ease:'none'},0).fromTo('#haloB',{x:40},{x:-120,y:-90,duration:FIN,ease:'none'},0);
+ tl.set('#intro',{autoAlpha:1},0).fromTo('#i1',{autoAlpha:0,y:50},{autoAlpha:1,y:0,duration:.9,ease:E},.1)
+  .fromTo('#i2',{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.8,ease:E},.75).to('#intro',{autoAlpha:0,y:-60,duration:.45,ease:'power2.in'},DEBUT-.35);
+ const F=[...document.querySelectorAll('.feuille')],rot=[-2.2,1.6,-1.1,2.4,-1.7,.8];
+ const HR=690; // réunie, la feuille se resserre sur le nom, qui reste lisible sur un téléphone
+ const cols=P.length<=4?(P.length<2?1:2):P.length>8?3:2, lignes=Math.ceil(P.length/cols), gap=36;
+ const s=Math.min((900-gap*(cols-1))/cols/900,(1330-gap*(lignes-1))/lignes/HR);
+ F.forEach((f,i)=>{const t=DEBUT+i*PAS,q=f.querySelector('.sceau');
+  tl.fromTo(f,{autoAlpha:1,y:1600,rotation:rot[i%6]*4},{y:0,rotation:rot[i%6],duration:.8,ease:E,immediateRender:false},t);
+  tl.fromTo(q,{scale:1.9,autoAlpha:0,rotation:-24},{scale:1,autoAlpha:1,rotation:-8,duration:.28,ease:'power3.in'},t+.75);
+  tl.to(f,{y:7,duration:.07,yoyo:true,repeat:1},t+1.03);
+  const l=Math.floor(i/cols),enL=l===lignes-1?P.length-l*cols:cols,w=900*s,h=HR*s, r=REUNION+(P.length-1-i)*.07;
+  const x=540-(enL*w+(enL-1)*gap)/2+(i%cols)*(w+gap)-90, y=350+(1330-(lignes*h+(lignes-1)*gap))/2+l*(h+gap)-420;
+  tl.set(f,{transformOrigin:'0 0'},0);
+  tl.to(f,{x,y,scale:s,rotation:0,duration:1,ease:'power3.inOut'},r);
+  tl.to(f,{height:HR,duration:1,ease:'power3.inOut'},r).to(f.querySelectorAll('.t,.c'),{autoAlpha:0,duration:.35},r)
+   .to(f.querySelector('.qui'),{top:70,duration:1,ease:'power3.inOut'},r).to(f.querySelector('.d'),{top:350,duration:1,ease:'power3.inOut'},r).to(q,{top:430,duration:1,ease:'power3.inOut'},r);
+ });
+ tl.fromTo('#tete',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.7,ease:E},REUNION+.8);
+ tl.to(['#pile','#tete'],{autoAlpha:0,y:-60,duration:.5,ease:'power2.in'},APPEL-.5).set(F,{autoAlpha:0},APPEL);
+ tl.set('#appel',{autoAlpha:1},APPEL).fromTo('#appel>*',{autoAlpha:0,y:44},{autoAlpha:1,y:0,duration:.8,stagger:.25,ease:E},APPEL+.05);
+ window.aller=t=>{tl.seek(t,false)};aller(0)};
+</script></body></html>
